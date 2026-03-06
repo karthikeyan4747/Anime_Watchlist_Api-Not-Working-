@@ -1,0 +1,10 @@
+const {Router} = require('express')
+const validate = require('../middleware/validate')
+const auth = require('../middleware/auth')
+const  { getwatchlist, addanime, updateanime, deleteanime, animeSchema } = require('../controllers/anime-cont')
+const router = Router()
+
+router.get('/',auth,getwatchlist)
+router.post('/',auth,validate(animeSchema),addanime)
+router.put('/:id',auth,validate(animeSchema),updateanime)
+router.delete('/:id',auth,deleteanime)
